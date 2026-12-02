@@ -185,3 +185,29 @@ body {
 }
 
 }
+/* Homepage only: preserve existing project and blog styles. */
+body.homepage { margin: 0; font-size: 16px; line-height: 1.65; }
+.home-content { box-sizing: border-box; width: 100%; max-width: 1000px; margin: 0 auto; padding: 24px 32px 64px; }
+.homepage a { color: #8ecaff; text-decoration: none; }
+.homepage a:hover, .homepage a:focus-visible { text-decoration: underline; color: #c4e5ff; }
+.home-nav { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px 24px; padding-bottom: 20px; border-bottom: 1px solid #444; }
+.home-nav a[aria-current="page"] { color: #fff; font-weight: bold; }
+.home-profile { display: flex; align-items: center; gap: 32px; margin: 48px 0 40px; }
+.home-profile img { width: 175px; height: auto; flex-shrink: 0; }
+.home-profile h1 { font-size: 32px; margin: 0 0 8px; }
+.home-profile p { margin: 0 0 8px; }
+.home-about h2, .home-writing h2 { font-size: 24px; margin: 0 0 16px; }
+.home-about p { font-size: 18px; line-height: 1.75; margin: 0 0 18px; }
+.home-writing { margin-top: 42px; padding-top: 28px; border-top: 1px solid #444; }
+.recent-posts { list-style: none; padding: 0; margin: 0 0 22px; }
+.recent-posts li { margin-bottom: 18px; }
+.recent-posts span { display: block; color: #aaa; font-size: 14px; }
+@media (max-width: 620px) {
+    .home-content { padding: 20px 20px 40px; }
+    .home-nav { justify-content: flex-start; gap: 8px 16px; font-size: 14px; }
+    .home-profile { gap: 18px; flex-wrap: wrap; margin: 30px 0; }
+    .home-profile img { width: 130px; }
+    .home-profile h1 { font-size: 26px; }
+    .home-profile a { overflow-wrap: anywhere; }
+    .home-about p { font-size: 16px; }
+}

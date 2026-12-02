@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Technical Writing Testbed | Jaime Sued</title>
+
+    <link rel="stylesheet" href="../../../styles.css">
+    <link rel="stylesheet" href="../../../blog.css">
+
+
+    <link rel="stylesheet" href="../../../syntax.css">
+    <!-- MathJax configuration -->
+
+    <script src="../../../mathjax-config.js"></script>
+
+    <!-- MathJax -->
+
+    <script
+        defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
+    </script>
+
+</head>
+
+
+<body class="blog-article">
+
+    <main class="blog-post">
+        <nav class="home-nav blog-nav" aria-label="Main navigation">
+        <a href="../../../index.html">Main</a>
+        <a href="../../../projects.html">Projects</a>
+        <a href="../../../resume.pdf">Resume/CV</a>
+        <a href="https://www.github.com/jssuedjr">GitHub</a>
+        <a href="../../../blog.html" aria-current="page">Blog</a>
+    </nav>
+
+
+        <!-- ==========================
+             Article Header
+             ========================== -->
+
+        <header class="post-header">
+            <a href="../../../blog-categories/papers.html">Paper Reviews &amp; Reading Notes</a>
+
+            <h1>Technical Writing Testbed</h1>
+
+            
+
+            <p class="post-date">December 02, 2026</p>
+
+            <p class="post-summary">Testing mathematical notation, proofs, code, citations, notebooks and interactive figures.</p>
+
+        </header>
+
+
+        
+
+
+        <!-- ==========================
+             Article
+             ========================== -->
+
+        <article class="post-content">
+            <nav class="article-toc" aria-label="Table of contents"><h2>Contents</h2><div class="toc">
+<ul>
+<li><a href="#mathematical-environments">Mathematical environments</a></li>
+<li><a href="#annotated-implementation">Annotated implementation</a></li>
+<li><a href="#interactive-plotly-figure">Interactive Plotly figure</a></li>
+<li><a href="#interactive-learning-demonstration">Interactive learning demonstration</a></li>
+<li><a href="#citations-and-footnotes">Citations and footnotes</a></li>
+<li><a href="#jupyter-notebook">Jupyter notebook</a></li>
+<li><a href="#references">References</a></li>
+</ul>
+</div>
+</nav>
+
+            <p>Research exploration: openly discussing assumptions, limitations and future directions</p>
+<h2 id="mathematical-environments">Mathematical environments<a class="headerlink" href="#mathematical-environments" title="Permanent link">&para;</a></h2>
+<div class="admonition definition">
+<p class="admonition-title">Definition — Sigmoid</p>
+<p>The sigmoid is <span class="arithmatex">\(\sigma(x)=1/(1+e^{-x})\)</span>.</p>
+</div>
+<p><a id="thm-sigmoid"></a></p>
+<div class="admonition theorem">
+<p class="admonition-title">Theorem — Sigmoid derivative</p>
+<p>The derivative satisfies</p>
+<div class="arithmatex">\[\begin{equation}\label{eq:sigmoid}
+\sigma'(x)=\sigma(x)(1-\sigma(x)).
+\end{equation}\]</div>
+</div>
+<details class="proof">
+<summary>Show proof</summary>
+<p>Differentiate <span class="arithmatex">\((1+e^{-x})^{-1}\)</span> using the chain rule.</p>
+<div class="arithmatex">\[\sigma'(x)=\frac{e^{-x}}{(1+e^{-x})^2}.\]</div>
+<p>Substituting the definition gives the result. <span class="arithmatex">\(\square\)</span></p>
+</details>
+<div class="admonition lemma">
+<p class="admonition-title">Lemma — Bound</p>
+<p>Since <span class="arithmatex">\(0&lt;\sigma(x)&lt;1\)</span>, the derivative is at most <span class="arithmatex">\(1/4\)</span>.</p>
+</div>
+<div class="admonition proposition">
+<p class="admonition-title">Proposition — Monotonicity</p>
+<p>The sigmoid is strictly increasing.</p>
+</div>
+<p>See <a href="#thm-sigmoid">the theorem</a> and equation <span class="arithmatex">\(\eqref{eq:sigmoid}\)</span>.</p>
+<h2 id="annotated-implementation">Annotated implementation<a class="headerlink" href="#annotated-implementation" title="Permanent link">&para;</a></h2>
+<div class="annotation-grid">
+<div>
+<p>The logistic function maps real numbers into <span class="arithmatex">\((0,1)\)</span>.</p>
+<div class="arithmatex">\[\sigma(x)=\frac{1}{1+e^{-x}}\]</div>
+</div>
+<div>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sigmoid</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">))</span>
+</code></pre></div>
+</div>
+</div>
+<h2 id="interactive-plotly-figure">Interactive Plotly figure<a class="headerlink" href="#interactive-plotly-figure" title="Permanent link">&para;</a></h2>
+<iframe src="activation.html" title="Interactive sigmoid slope" height="460" loading="lazy"></iframe>
+
+<h2 id="interactive-learning-demonstration">Interactive learning demonstration<a class="headerlink" href="#interactive-learning-demonstration" title="Permanent link">&para;</a></h2>
+<iframe src="perceptron.html" title="Perceptron training demonstration" height="520" loading="lazy"></iframe>
+
+<h2 id="citations-and-footnotes">Citations and footnotes<a class="headerlink" href="#citations-and-footnotes" title="Permanent link">&para;</a></h2>
+<p>The perceptron was introduced in classic work <a class="citation" href="#ref-rosenblatt1958">[1]</a>. This is a footnote example.<sup id="fnref:note"><a class="footnote-ref" href="#fn:note">1</a></sup></p>
+<h2 id="jupyter-notebook">Jupyter notebook<a class="headerlink" href="#jupyter-notebook" title="Permanent link">&para;</a></h2>
+<p><a href="example.notebook.html">View rendered notebook</a> or <a href="example.ipynb">download source</a>.</p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ol class="references">
+<li id="ref-rosenblatt1958">Rosenblatt, Frank. The perceptron: A probabilistic model for information storage and organization in the brain. Psychological Review. 1958</li>
+</ol>
+
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:note">
+<p>Footnotes are automatically numbered by Markdown Extra.&#160;<a class="footnote-backref" href="#fnref:note" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+        </article>
+
+
+        <!-- ==========================
+             Navigation
+             ========================== -->
+
+        <nav class="post-navigation">
+
+            <a href="../../../blog.html">
+                ← Back to Blog
+            </a>
+
+        </nav>
+
+
+    </main>
+
+</body>
+
+</html>

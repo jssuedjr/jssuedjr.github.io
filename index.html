@@ -1,58 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<!-- homepage of the website --> 
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="meta tag in the web document">
-    <meta name="keywords" content="Jaime,Sued">
-    <meta name="author" content="Sued">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jaime Sued</title>
-    <link rel="stylesheet" type="text/css" href="styles.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
-
-<body>
-    <div class = "content">
-        <header class="header">
-            <div class="header-image">
-                <img src="selfportrait.jpeg" alt="Picture of me" width="175" height="175">
-            </div>
-            <div class="header-text">
-                    <h2> Jaime Sued </h2>
-                    <h3> M.Sc Statistics at SBU </h3>
+<body class="homepage">
+    <main class="home-content">
+        <nav class="home-nav" aria-label="Main navigation">
+            <a href="index.html" aria-current="page">Main</a>
+            <a href="projects.html">Projects</a>
+            <a href="resume.pdf">Resume/CV</a>
+            <a href="https://www.github.com/jssuedjr">GitHub</a>
+            <a href="blog.html">Blog</a>
+        </nav>
+        <header class="home-profile">
+            <img src="selfportrait.jpeg" alt="Portrait of Jaime Sued" width="175" height="175">
+            <div>
+                <h1>Jaime Sued</h1>
+                <p>Graduate student at Stony Brook University</p>
+                <a href="mailto:jaime.sued@stonybrook.edu">jaime.sued@stonybrook.edu</a>
             </div>
         </header>
-
-        <section id="about" class="about-me">
-            <h2><u>About me</u></h2>
-            <p title="About me"> 
-                Master's student in Statistics interested in foundational AI, statistical learning theory,
-                probabilistic reasoning, and decision-making under uncertainty.
-
-                <br><br>
-                
-                I'm particularly interested in understanding how intelligent systems can learn, 
-                reason, and make reliable decisions under uncertainty.
-            </p>
+        <section class="home-about" id="about">
+            <h2>About Me</h2>
+            <p>Master's student in Statistics interested in foundational AI, statistical learning theory, probabilistic reasoning, and decision-making under uncertainty.</p>
+            <p>I'm interested in understanding how intelligent systems can learn, reason, and make reliable decisions under uncertainty.</p>
+            <!-- Add your updated biography and research interests here. -->
         </section>
-
-        <section id="links" class="link-container">
-            <a href="projects.html" target="_self"> My projects </a> 
-            <a href="resume.pdf" target="_blank"> Resume </a>
-            <a href="https://www.github.com/jssuedjr" target="_blank"> Github </a>
-            <a href="blog.html" target="_self"> Math blog </a> 
+        <section class="home-writing" aria-labelledby="writing-heading">
+            <h2 id="writing-heading">Recent Writing</h2>
+            <!-- RECENT_WRITING_START -->
+            <ul class="recent-posts">
+                <li><a href="blog/papers/technical-writing-testbed/index.html">Technical Writing Testbed</a><span>December 02, 2026 · Paper Reviews &amp; Reading Notes</span></li>
+                <li><a href="blog/papers/junzhe_zhang_paper/index.html">Causal Inference, plus an experiment</a><span>October 12, 2026 · Paper Reviews &amp; Reading Notes</span></li>
+                <li><a href="blog/papers/jorge_mendez_paper/index.html">Integrated task and motion planning in belief space</a><span>October 10, 2026 · Paper Reviews &amp; Reading Notes</span></li>
+            </ul>
+            <!-- RECENT_WRITING_END -->
+            <a href="blog.html">View all writing →</a>
         </section>
-    </div>
-
+    </main>
 </body>
-
-<footer class="footer">
-    <div>
-        <p>Contact: jaime.sued@stonybrook.edu </p>
-    </div>
-</footer>
-
 </html>

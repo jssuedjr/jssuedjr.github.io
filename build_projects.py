@@ -242,21 +242,20 @@ def build_projects_index(project_directories):
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="projects.css">
 </head>
-<body>
+<body class="projects-index">
     <main class="projects-content">
+        <nav class="home-nav projects-nav" aria-label="Main navigation">
+            <a href="index.html">Main</a>
+            <a href="projects.html" aria-current="page">Projects</a>
+            <a href="resume.pdf">Resume/CV</a>
+            <a href="https://www.github.com/jssuedjr">GitHub</a>
+            <a href="blog.html">Blog</a>
+        </nav>
         <header class="projects-header">
-            <h1>Projects</h1>
-            <p>A selection of projects in machine learning, statistics, signal processing, quantitative modeling, and related areas.</p>
         </header>
         <section class="project-grid">
             {cards}
         </section>
-        <nav class="link-container">
-            <a href="index.html">Home</a>
-            <a href="resume.pdf" target="_blank">Resume</a>
-            <a href="https://www.github.com/jssuedjr" target="_blank" rel="noopener noreferrer">Github</a>
-            <a href="blog.html">Math blog</a>
-        </nav>
     </main>
 </body>
 </html>

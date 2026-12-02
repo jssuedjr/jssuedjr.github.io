@@ -250,3 +250,46 @@
     }
 
 }
+/* Blog navigation and category pages */
+body.blog-index, body.blog-article { margin: 0; font-size: 16px; line-height: 1.65; }
+.blog-index .blog-content { box-sizing: border-box; width: 100%; max-width: 1000px; padding: 24px 32px 64px; }
+.blog-article .blog-post { box-sizing: border-box; width: 100%; padding-top: 24px; }
+.blog-index a, .blog-article a { color: #8ecaff; text-decoration: none; }
+.blog-index a:hover, .blog-article a:hover, .blog-index a:focus-visible, .blog-article a:focus-visible { color: #c4e5ff; text-decoration: underline; }
+.blog-nav { margin-bottom: 40px; }
+.blog-index .blog-header { max-width: none; text-align: left; margin: 0 0 32px; }
+.blog-index .blog-header h1 { font-size: 32px; }
+.blog-tagline { font-style: italic; color: #bbb; }
+.blog-category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.blog-category-card { display: block; border: 1px solid #444; border-radius: 8px; padding: 22px; }
+.blog-category-card h2 { font-size: 20px; margin: 0 0 12px; }
+.blog-category-card p { color: #ddd; margin: 0 0 14px; }
+.blog-category-card span, .blog-article-list span, .blog-empty { color: #aaa; font-size: 14px; }
+.blog-recent { border-top: 1px solid #444; margin-top: 36px; padding-top: 20px; }
+.blog-article-list { list-style: none; padding: 0; }
+.blog-article-list li { margin-bottom: 22px; }
+.blog-article-list span { display: block; }
+.blog-article-list p { margin: 5px 0 0; color: #ddd; }
+@media (max-width: 620px) {
+    .blog-index .blog-content { padding: 20px 20px 40px; }
+    .blog-category-grid { grid-template-columns: 1fr; }
+    .blog-index .blog-header h1 { font-size: 26px; }
+}
+
+/* Technical writing */
+.post-content .article-toc, .post-content .admonition, .post-content details { border: 1px solid #555; border-radius: 6px; padding: 14px 20px; margin: 24px 0; }
+.post-content .article-toc h2 { margin: 0; font-size: 1.15em; }
+.post-content .admonition { border-left: 4px solid #8ecaff; }
+.post-content .admonition-title { font-weight: bold; margin: 0 0 10px; }
+.post-content .admonition.theorem { border-left-color: #b6a2ff; }
+.post-content .admonition.lemma { border-left-color: #8ecaff; }
+.post-content .admonition.definition { border-left-color: #80cfa9; }
+.post-content summary { cursor: pointer; font-weight: bold; }
+.post-content .highlight { overflow-x: auto; padding: 12px; border-radius: 6px; }
+.post-content pre { overflow-x: auto; }
+.post-content a { color: #8ecaff; overflow-wrap: anywhere; }
+.post-content .annotation-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; align-items: start; }
+.post-content .annotation-grid > * { min-width: 0; }
+.post-content iframe { width: 100%; border: 1px solid #555; border-radius: 6px; box-sizing: border-box; }
+.post-content .headerlink { margin-left: .4em; opacity: .5; }
+@media(max-width: 700px) { .post-content .annotation-grid { grid-template-columns: 1fr; } }

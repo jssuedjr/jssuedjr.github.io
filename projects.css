@@ -53,3 +53,16 @@
   .project-media-grid { grid-template-columns: 1fr; }
   .pdf-embed iframe { height: 420px; }
 }
+
+/* Projects index navigation: reuse the homepage navigation layout. */
+body.projects-index { margin: 0; font-size: 16px; line-height: 1.65; }
+.projects-index .projects-content { box-sizing: border-box; width: 100%; max-width: 1150px; padding: 24px 25px 64px; }
+.projects-nav { box-sizing: border-box; max-width: 936px; margin: 0 auto 42px; }
+.projects-nav a { color: #8ecaff; text-decoration: none; }
+.projects-nav a:hover, .projects-nav a:focus-visible { color: #c4e5ff; text-decoration: underline; }
+.projects-nav a[aria-current="page"] { color: #fff; font-weight: bold; }
+@media (max-width: 620px) {
+    .projects-index .projects-content { padding: 20px 20px 40px; }
+    .projects-nav { margin-bottom: 30px; }
+    .projects-index .project-grid { grid-template-columns: minmax(0, 1fr); }
+}
