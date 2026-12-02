@@ -402,9 +402,7 @@ def build_blog_index(post_directories):
             <section><h2>Articles</h2>{article_list(posts, "../", False)}</section>'''
         (category_root / f"{key}.html").write_text(listing_page(label, content, "../"), encoding="utf-8")
     other = [d for d in post_directories if post_category(d) not in BLOG_CATEGORIES]
-    content = f'''<header class="blog-header"><h1>Blog &amp; Research Notes</h1>
-        <p class="blog-tagline">Explorations in Mathematics, Intelligence, and Information</p>
-        <p>A collection of my learning experiences, mathematical explorations, research interests, and questions about intelligence, computation, and reality.</p></header>
+    content = f'''<header class="blog-header">
         <section class="blog-category-grid" aria-label="Blog sections">{"".join(cards)}</section>
         <section class="blog-recent"><h2>Recent Writing</h2>{article_list(post_directories[:5])}</section>
         <section class="blog-recent"><h2>All Articles</h2>{article_list(post_directories)}</section>'''
