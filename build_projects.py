@@ -4,6 +4,7 @@ import html
 
 import frontmatter
 import markdown
+from site_templates import render_page, render_template
 
 ROOT = Path(__file__).parent
 PROJECTS_DIRECTORY = ROOT / "projects"
@@ -156,53 +157,10 @@ def build_project(project_directory):
                 f'<span class="tool-tag">{html.escape(str(tool))}</span>' for tool in tools
             ) + "</div></section>"
 
-    page = f'''<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{html.escape(str(title))} | Jaime Sued</title>
-    <link rel="stylesheet" href="../../styles.css">
-    <link rel="stylesheet" href="../../projects.css">
-    <!-- MathJax configuration -->
-    <script src="../../mathjax-config.js"></script>
-
-    <!-- MathJax 4 -->
-    <script
-        id="MathJax-script"
-        defer
-        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
-    </script>
-</head>
-<body>
-    <main class="project-page">
-        <header class="project-header">
-            <h1>{html.escape(str(title))}</h1>
-            {f'<p class="project-date">{html.escape(project_date)}</p>' if project_date else ''}
-        </header>
-
-        {media_html}
-
-        {f'''<section class="project-section project-summary">
-            <h2>Project Summary</h2>
-            <p>{html.escape(str(summary))}</p>
-        </section>''' if summary else ''}
-
-        <section class="project-section project-description">
-            {body_html}
-        </section>
-
-        {tools_html}
-        {pdf_html}
-        {presentation_html}
-
-        <nav class="project-navigation">
-            <a href="../../projects.html">← Back to Projects</a>
-        </nav>
-    </main>
-</body>
-</html>
-'''
+    page = render_page("project.html", title=title, prefix="../../", active="projects",
+        main_class="project-page", nav_class="projects-nav", project_date=project_date,
+        summary=summary, media_html=media_html, body_html=body_html, tools_html=tools_html,
+        pdf_html=pdf_html, presentation_html=presentation_html)
     (project_directory / "index.html").write_text(page, encoding="utf-8")
     print(f"✓ Built project: {project_directory.name}")
 
@@ -212,54 +170,14 @@ def create_project_card(project_directory):
     title = project.get("title", "Untitled Project")
     summary = project.get("summary", "")
     project_date = format_date(project.get("date", ""))
-    folder = html.escape(project_directory.name, quote=True)
-
-    thumbnail = project.get("thumbnail", "")
-    thumb_html = ""
-    if thumbnail:
-        thumb_html = f'<img class="project-card-image" src="projects/{folder}/{html.escape(str(thumbnail), quote=True)}" alt="{html.escape(str(title), quote=True)} preview">'
-
-    return f'''<article class="project-card">
-        <a class="project-card-link" href="projects/{folder}/index.html">
-            {thumb_html}
-            <div class="project-card-body">
-                <h2>{html.escape(str(title))}</h2>
-                <p class="project-card-summary">{html.escape(str(summary))}</p>
-                {f'<p class="project-card-date">{html.escape(project_date)}</p>' if project_date else ''}
-            </div>
-        </a>
-    </article>'''
+    return render_template("project_card.html", folder=project_directory.name, title=title,
+        summary=summary, project_date=project_date, thumbnail=project.get("thumbnail", ""))
 
 
 def build_projects_index(project_directories):
     cards = "\n".join(create_project_card(d) for d in project_directories)
-    page = f'''<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects | Jaime Sued</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="projects.css">
-</head>
-<body class="projects-index">
-    <main class="projects-content">
-        <nav class="home-nav projects-nav" aria-label="Main navigation">
-            <a href="index.html">Main</a>
-            <a href="projects.html" aria-current="page">Projects</a>
-            <a href="resume.pdf">Resume/CV</a>
-            <a href="https://www.github.com/jssuedjr">GitHub</a>
-            <a href="blog.html">Blog</a>
-        </nav>
-        <header class="projects-header">
-        </header>
-        <section class="project-grid">
-            {cards}
-        </section>
-    </main>
-</body>
-</html>
-'''
+    page = render_page("projects.html", title="Projects", active="projects", body_class="projects-index",
+                       main_class="projects-content", nav_class="projects-nav", cards=cards)
     PROJECTS_INDEX.write_text(page, encoding="utf-8")
     print("✓ Built main projects page")
 

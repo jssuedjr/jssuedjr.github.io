@@ -5,6 +5,7 @@ from urllib.parse import quote
 
 import frontmatter
 import markdown
+from site_templates import render_page, render_template, sync_home_navigation
 from technical_writing import render_post, write_highlight_css
 
 
@@ -163,109 +164,10 @@ def build_post(post_directory):
     # Generate page
     # --------------------------------------------------------
 
-    page = f"""<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>{html.escape(str(title))} | Jaime Sued</title>
-
-    <link rel="stylesheet" href="{prefix}styles.css">
-    <link rel="stylesheet" href="{prefix}blog.css">
-
-
-    <link rel="stylesheet" href="{prefix}syntax.css">
-    <!-- MathJax configuration -->
-
-    <script src="{prefix}mathjax-config.js"></script>
-
-    <!-- MathJax -->
-
-    <script
-        defer
-        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
-    </script>
-
-</head>
-
-
-<body class="blog-article">
-
-    <main class="blog-post">
-        {blog_nav(prefix)}
-
-
-        <!-- ==========================
-             Article Header
-             ========================== -->
-
-        <header class="post-header">
-            {category_link}
-
-            <h1>{html.escape(str(title))}</h1>
-
-            {
-                f'<p class="paper-authors">{html.escape(str(authors))}</p>'
-                if authors
-                else ""
-            }
-
-            {
-                f'<p class="post-date">{html.escape(str(post_date))}</p>'
-                if post_date
-                else ""
-            }
-
-            {
-                f'<p class="post-summary">{html.escape(str(summary))}</p>'
-                if summary
-                else ""
-            }
-
-        </header>
-
-
-        {paper_info}
-
-
-        <!-- ==========================
-             Article
-             ========================== -->
-
-        <article class="post-content">
-            {f'<nav class="article-toc" aria-label="Table of contents"><h2>Contents</h2>{toc}</nav>' if toc else ""}
-
-            {article_html}
-
-        </article>
-
-
-        <!-- ==========================
-             Navigation
-             ========================== -->
-
-        <nav class="post-navigation">
-
-            <a href="{prefix}blog.html">
-                ← Back to Blog
-            </a>
-
-        </nav>
-
-
-    </main>
-
-</body>
-
-</html>
-"""
+    page = render_page("article.html", title=title, prefix=prefix, active="blog",
+        body_class="blog-article", main_class="blog-post", nav_class="blog-nav",
+        category_link=category_link, authors=authors, post_date=post_date,
+        summary=summary, paper_info=paper_info, toc=toc, article_html=article_html)
 
     output_file = post_directory / "index.html"
 
@@ -339,74 +241,40 @@ def post_category(directory):
     return str(value or "")
 
 
-def blog_nav(prefix=""):
-    return f'''<nav class="home-nav blog-nav" aria-label="Main navigation">
-        <a href="{prefix}index.html">Main</a>
-        <a href="{prefix}projects.html">Projects</a>
-        <a href="{prefix}resume.pdf">Resume/CV</a>
-        <a href="https://www.github.com/jssuedjr">GitHub</a>
-        <a href="{prefix}blog.html" aria-current="page">Blog</a>
-    </nav>'''
-
-
-def listing_page(title, content, prefix=""):
-    return f'''<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{html.escape(title)} | Jaime Sued</title>
-    <link rel="stylesheet" href="{prefix}styles.css">
-    <link rel="stylesheet" href="{prefix}blog.css">
-</head>
-<body class="blog-index">
-    <main class="blog-content">
-        {blog_nav(prefix)}
-        {content}
-    </main>
-</body>
-</html>'''
-
-
-def article_list(directories, prefix="", show_category=True):
-    from urllib.parse import quote
+def article_items(directories, prefix="", show_category=True):
     items = []
     for directory in directories:
         post = load_post(directory)
-        title = html.escape(str(post.get("title", "Untitled Post")))
         category = post_category(directory)
         label = BLOG_CATEGORIES.get(category, category or "Uncategorized")
         metadata = format_date(post.get("date", ""))
         if show_category:
             metadata = " · ".join(filter(None, [metadata, label]))
-        summary = html.escape(str(post.get("summary", "")))
-        url = f"{prefix}{quote(directory.relative_to(ROOT).as_posix())}/index.html"
-        items.append(f'<li><a href="{url}">{title}</a><span>{html.escape(metadata)}</span>'
-                     + (f'<p>{summary}</p>' if summary else '') + '</li>')
-    return '<ul class="blog-article-list">' + "\n".join(items) + '</ul>' if items else '<p class="blog-empty">No articles published yet.</p>'
+        items.append(dict(title=post.get("title", "Untitled Post"), metadata=metadata,
+            summary=post.get("summary", ""),
+            url=f"{prefix}{quote(directory.relative_to(ROOT).as_posix())}/index.html"))
+    return items
+
+
+def article_list(directories, prefix="", show_category=True):
+    return render_template("article_list.html", items=article_items(directories, prefix, show_category))
 
 
 def build_blog_index(post_directories):
-    cards = []
+    categories = []
     category_root = ROOT / "blog-categories"
     category_root.mkdir(exist_ok=True)
+    layout = dict(active="blog", body_class="blog-index", main_class="blog-content", nav_class="blog-nav")
     for key, label in BLOG_CATEGORIES.items():
         posts = [d for d in post_directories if post_category(d) == key]
-        description = html.escape(CATEGORY_DESCRIPTIONS[key])
-        count = f"{len(posts)} article" + ("" if len(posts) == 1 else "s")
-        cards.append(f'''<a class="blog-category-card" href="blog-categories/{key}.html">
-            <h2>{html.escape(label)}</h2><p>{description}</p><span>{count}</span></a>''')
-        content = f'''<header class="blog-header">
-            <a href="../blog.html">← All blog sections</a>
-            <h1>{html.escape(label)}</h1><p>{description}</p></header>
-            <section><h2>Articles</h2>{article_list(posts, "../", False)}</section>'''
-        (category_root / f"{key}.html").write_text(listing_page(label, content, "../"), encoding="utf-8")
-    other = [d for d in post_directories if post_category(d) not in BLOG_CATEGORIES]
-    content = f'''<header class="blog-header">
-        <section class="blog-category-grid" aria-label="Blog sections">{"".join(cards)}</section>
-        <section class="blog-recent"><h2>Recent Writing</h2>{article_list(post_directories[:5])}</section>
-        <section class="blog-recent"><h2>All Articles</h2>{article_list(post_directories)}</section>'''
-    BLOG_INDEX.write_text(listing_page("Blog & Research Notes", content), encoding="utf-8")
+        description = CATEGORY_DESCRIPTIONS[key]
+        categories.append(dict(key=key, label=label, description=description, count=len(posts)))
+        page = render_page("category.html", title=label, prefix="../", description=description,
+                           articles=article_list(posts, "../", False), **layout)
+        (category_root / f"{key}.html").write_text(page, encoding="utf-8")
+    page = render_page("blog.html", title="Blog & Research Notes", categories=categories,
+                       recent=article_list(post_directories[:5]), articles=article_list(post_directories), **layout)
+    BLOG_INDEX.write_text(page, encoding="utf-8")
     print("✓ Built blog landing page and six category pages")
 
 
@@ -440,18 +308,9 @@ def build_recent_writing(post_directories, limit=5):
     if not separator:
         raise ValueError("Recent Writing markers are out of order")
 
-    items = []
-    for directory in post_directories[:limit]:
-        post = load_post(directory)
-        title = html.escape(str(post.get("title", "Untitled Post")))
-        category = post_category(directory)
-        label = BLOG_CATEGORIES.get(str(category), str(category) or "Uncategorized")
-        metadata = " · ".join(filter(None, [format_date(post.get("date", "")), label]))
-        url = f"{quote(directory.relative_to(ROOT).as_posix())}/index.html"
-        items.append(f'<li><a href="{url}">{title}</a><span>{html.escape(metadata)}</span></li>')
-
-    content = ('<ul class="recent-posts">\n                ' + '\n                '.join(items) + '\n            </ul>') if items else '<p>No articles published yet.</p>'
+    content = render_template("recent_writing.html", items=article_items(post_directories[:limit]))
     homepage.write_text(before + start + "\n            " + content + "\n            " + end + after, encoding="utf-8")
+    sync_home_navigation(homepage)
     print("✓ Updated homepage recent writing")
 
 

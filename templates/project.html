@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block head %}<link rel="stylesheet" href="{{ prefix }}projects.css">{% include 'mathjax.html' %}{% endblock %}
+{% block content %}
+<header class="project-header">
+    <h1>{{ title }}</h1>
+    {% if project_date %}<p class="project-date">{{ project_date }}</p>{% endif %}
+</header>
+{{ media_html | safe }}
+{% if summary %}<section class="project-section project-summary"><h2>Project Summary</h2><p>{{ summary }}</p></section>{% endif %}
+<section class="project-section project-description">{{ body_html | safe }}</section>
+{{ tools_html | safe }}{{ pdf_html | safe }}{{ presentation_html | safe }}
+<nav class="project-navigation"><a href="{{ prefix }}projects.html">← Back to Projects</a></nav>
+{% endblock %}

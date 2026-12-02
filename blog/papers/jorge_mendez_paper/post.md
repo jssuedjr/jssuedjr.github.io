@@ -36,6 +36,8 @@ $$
 
 Here, $L$ represents...
 
+## Assumptions
+
 ## Why I Found This Interesting
 
 ...

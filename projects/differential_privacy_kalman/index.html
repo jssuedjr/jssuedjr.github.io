@@ -5,33 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Differential Privacy and Kalman Filtering for IoT State Estimation | Jaime Sued</title>
     <link rel="stylesheet" href="../../styles.css">
-    <link rel="stylesheet" href="../../projects.css">
-    <!-- MathJax configuration -->
-    <script src="../../mathjax-config.js"></script>
-
-    <!-- MathJax 4 -->
-    <script
-        id="MathJax-script"
-        defer
-        src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js">
-    </script>
-</head>
+<link rel="stylesheet" href="../../projects.css"><script src="../../mathjax-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></head>
 <body>
     <main class="project-page">
-        <header class="project-header">
-            <h1>Differential Privacy and Kalman Filtering for IoT State Estimation</h1>
-            <p class="project-date">May 01, 2026</p>
-        </header>
+<nav class="home-nav projects-nav" aria-label="Main navigation">
+    <a href="../../index.html">Main</a>
+    <a href="../../projects.html" aria-current="page">Projects</a>
+    <a href="../../resume.pdf">Resume/CV</a>
+    <a href="https://www.github.com/jssuedjr">GitHub</a>
+    <a href="../../blog.html">Blog</a>
+</nav><header class="project-header">
+    <h1>Differential Privacy and Kalman Filtering for IoT State Estimation</h1>
+<p class="project-date">May 01, 2026</p></header>
 
-        
-
-        <section class="project-section project-summary">
-            <h2>Project Summary</h2>
-            <p>Investigated the privacy–utility tradeoff in IoT sensor data using Laplace noise and Cubature Kalman filtering, comparing state estimation performance on synthetic and real-world datasets.</p>
-        </section>
-
-        <section class="project-section project-description">
-            <h2 id="overview">Overview</h2>
+<section class="project-section project-summary"><h2>Project Summary</h2><p>Investigated the privacy–utility tradeoff in IoT sensor data using Laplace noise and Cubature Kalman filtering, comparing state estimation performance on synthetic and real-world datasets.</p></section><section class="project-section project-description"><h2 id="overview">Overview</h2>
 <p>This project was completed as part of CIS600 at Syracuse University, in collaboration with Alex Duly and Mia Kerchen.</p>
 <p>The objective was to investigate whether <strong>Kalman filtering could improve the utility of sensor data perturbed by local differential privacy (LDP)</strong>, while preserving the motivation for privacy protection at the source.</p>
 <p>In Internet of Things (IoT) systems, sensors continuously collect and transmit measurements that may contain sensitive information. Local differential privacy aims to protect these measurements by adding noise before transmission. However, this introduces a tradeoff: increasing the amount of privacy noise can reduce the usefulness of the measurements for downstream applications.</p>
@@ -260,13 +248,10 @@ R_{\mathrm{DP}}
 <li>Alex Duly</li>
 <li>Mia Kerchen</li>
 <li>Jaime Sued</li>
-</ul>
-        </section>
-
-        <section class="project-section">
+</ul></section>
+<section class="project-section">
             <h2>Methods &amp; Tools</h2>
-            <div class="tool-list"><span class="tool-tag">Python</span><span class="tool-tag">NumPy</span><span class="tool-tag">Stone Soup</span><span class="tool-tag">Matplotlib</span></div></section>
-        <section class="project-paper">
+            <div class="tool-list"><span class="tool-tag">Python</span><span class="tool-tag">NumPy</span><span class="tool-tag">Stone Soup</span><span class="tool-tag">Matplotlib</span></div></section><section class="project-paper">
         <h2>Accurate and Private Device State Monitoring with Kalman Filters</h2>
         <div class="pdf-embed">
             <iframe src="papers/paper.pdf" title="Accurate and Private Device State Monitoring with Kalman Filters" loading="lazy"></iframe>
@@ -275,8 +260,7 @@ R_{\mathrm{DP}}
             <a class="project-button" href="papers/paper.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
             <a class="project-button" href="papers/paper.pdf" download>Download PDF</a>
         </p>
-    </section>
-        <section class="project-presentation"><h2>CIS600 IoT Project Presentation</h2>
+    </section><section class="project-presentation"><h2>CIS600 IoT Project Presentation</h2>
         <div class="pdf-embed">
             <iframe
                 src="presentations/presentation.pdf"
@@ -285,10 +269,7 @@ R_{\mathrm{DP}}
             </iframe>
         </div>
         </section>
-
-        <nav class="project-navigation">
-            <a href="../../projects.html">← Back to Projects</a>
-        </nav>
+<nav class="project-navigation"><a href="../../projects.html">← Back to Projects</a></nav>
     </main>
 </body>
 </html>

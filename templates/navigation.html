@@ -1,0 +1,7 @@
+<nav class="home-nav{% if nav_class %} {{ nav_class }}{% endif %}" aria-label="Main navigation">
+    <a href="{{ prefix }}index.html"{% if active == 'main' %} aria-current="page"{% endif %}>Main</a>
+    <a href="{{ prefix }}projects.html"{% if active == 'projects' %} aria-current="page"{% endif %}>Projects</a>
+    <a href="{{ prefix }}resume.pdf">Resume/CV</a>
+    <a href="https://www.github.com/jssuedjr">GitHub</a>
+    <a href="{{ prefix }}blog.html"{% if active == 'blog' %} aria-current="page"{% endif %}>Blog</a>
+</nav>

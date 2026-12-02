@@ -1,0 +1,6 @@
+<article class="project-card">
+<a class="project-card-link" href="projects/{{ folder }}/index.html">
+    {% if thumbnail %}<img class="project-card-image" src="projects/{{ folder }}/{{ thumbnail }}" alt="{{ title }} preview">{% endif %}
+    <div class="project-card-body"><h2>{{ title }}</h2><p class="project-card-summary">{{ summary }}</p>{% if project_date %}<p class="project-card-date">{{ project_date }}</p>{% endif %}</div>
+</a>
+</article>

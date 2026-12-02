@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block head %}<link rel="stylesheet" href="{{ prefix }}projects.css">{% endblock %}
+{% block content %}
+<header class="projects-header">
+    <h1>Projects</h1>
+    <p>A selection of projects in machine learning, statistics, signal processing, quantitative modeling, and related areas.</p>
+</header>
+<section class="project-grid">{{ cards | safe }}</section>
+{% endblock %}

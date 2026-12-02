@@ -1,0 +1,20 @@
+{% extends 'blog_base.html' %}
+{% block blog_head %}
+<link rel="stylesheet" href="{{ prefix }}syntax.css">
+{% include 'mathjax.html' %}
+{% endblock %}
+{% block content %}
+<header class="post-header">
+    {{ category_link | safe }}
+    <h1>{{ title }}</h1>
+    {% if authors %}<p class="paper-authors">{{ authors }}</p>{% endif %}
+    {% if post_date %}<p class="post-date">{{ post_date }}</p>{% endif %}
+    {% if summary %}<p class="post-summary">{{ summary }}</p>{% endif %}
+</header>
+{{ paper_info | safe }}
+<article class="post-content">
+    {% if toc %}<nav class="article-toc" aria-label="Table of contents"><h2>Contents</h2>{{ toc | safe }}</nav>{% endif %}
+    {{ article_html | safe }}
+</article>
+<nav class="post-navigation"><a href="{{ prefix }}blog.html">← Back to Blog</a></nav>
+{% endblock %}

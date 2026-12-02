@@ -1,0 +1,13 @@
+{% extends 'blog_base.html' %}
+{% block content %}
+<header class="blog-header"><h1>Blog &amp; Research Notes</h1></header>
+<section class="blog-category-grid" aria-label="Blog sections">
+{% for category in categories %}
+<a class="blog-category-card" href="blog-categories/{{ category.key }}.html">
+    <h2>{{ category.label }}</h2><p>{{ category.description }}</p><span>{{ category.count }} article{% if category.count != 1 %}s{% endif %}</span>
+</a>
+{% endfor %}
+</section>
+<section class="blog-recent"><h2>Recent Writing</h2>{{ recent | safe }}</section>
+<section class="blog-recent"><h2>All Articles</h2>{{ articles | safe }}</section>
+{% endblock %}
