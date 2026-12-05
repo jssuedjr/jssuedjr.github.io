@@ -96,6 +96,8 @@ def build_post(post_directory):
     # --------------------------------------------------------
 
     article_html, toc = render_post(post.content, post_directory)
+    if post.get("toc", True) is False:
+        toc = ""
 
     # --------------------------------------------------------
     # Optional paper information
@@ -222,12 +224,12 @@ def create_blog_card(post_directory):
 # ============================================================
 
 CATEGORY_DESCRIPTIONS = {
-    "ai-ml": "Learning, deriving and implementing machine learning models.",
-    "math": "Mathematical proofs, derivations and theoretical phenomena.",
-    "computation": "Exploring the relationship between mathematics and computation.",
-    "quantum": "Quantum theory, computation, information and machine learning.",
-    "philosophy": "Reflections on intelligence, creativity, consciousness and life.",
-    "papers": "Research papers, reconstructed proofs and reproduced experiments.",
+    "ai-ml": "",
+    "math": "",
+    "computation": "",
+    "quantum": "",
+    "philosophy": "",
+    "papers": "",
 }
 
 
@@ -285,12 +287,12 @@ def build_blog_index(post_directories):
 
 # Homepage recent writing (generated from the same sorted posts).
 BLOG_CATEGORIES = {
-    "ai-ml": "My Journey Through AI & ML",
-    "math": "Mathematics & Theoretical ML",
+    "ai-ml": "Learning AI & ML",
+    "math": "Mathematics & ML",
     "computation": "Computation & Programming Languages",
-    "quantum": "Quantum Mechanics, Information & AI",
+    "quantum": "Learning Quantum Information Theory",
     "philosophy": "Philosophy & Personal",
-    "papers": "Paper Reviews & Reading Notes",
+    "papers": "Papers I Like",
 }
 
 
