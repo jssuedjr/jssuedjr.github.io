@@ -291,7 +291,7 @@ BLOG_CATEGORIES = {
     "math": "Mathematics & ML",
     "computation": "Computation & Programming Languages",
     "quantum": "Learning Quantum Information Theory",
-    "philosophy": "Philosophy & Personal",
+    "philosophy": "Personal",
     "papers": "Papers I Like",
 }
 
