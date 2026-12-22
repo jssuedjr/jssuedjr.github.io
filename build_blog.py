@@ -348,6 +348,27 @@ def build_blog():
     )
 
     # --------------------------------------------------------
+    # Exclude unpublished drafts
+    # --------------------------------------------------------
+
+    published_posts = []
+
+    for directory in post_directories:
+        post = load_post(directory)
+
+        if post.get("draft", False) is True:
+            # Remove previously generated article HTML.
+            output_file = directory / "index.html"
+            output_file.unlink(missing_ok=True)
+
+            print(f"Skipped draft: {directory.name}")
+            continue
+
+        published_posts.append(directory)
+
+    post_directories = published_posts
+
+    # --------------------------------------------------------
     # Sort newest -> oldest
     # --------------------------------------------------------
 

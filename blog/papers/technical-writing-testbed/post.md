@@ -2,6 +2,7 @@
 title: Technical Writing Testbed
 date: 2026-12-02
 summary: Testing mathematical notation, proofs, code, citations, notebooks and interactive figures.
+draft: true
 ---
 
 Research exploration: openly discussing assumptions, limitations and future directions

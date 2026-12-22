@@ -7,6 +7,7 @@ paper_title: Integrated task and motion planning in belief space
 pdf: paper.pdf
 publish_date: 2013-08-01
 topics: Reinforcement learning, etc.
+draft: true
 ---
 
 ## Introduction

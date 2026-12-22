@@ -1,3 +1,20 @@
+/* Global theme: edit these values to recolor the entire site. */
+:root {
+    color-scheme: light;
+    --background-color: #f8f7f4;
+    --text-color: #222222;
+    --secondary-text-color: #444444;
+    --muted-text-color: #666666;
+    --link-color: #245a92;
+    --link-hover-color: #173c63;
+    --border-color: #d5d5d5;
+    --card-background-color: #ffffff;
+    --footer-background-color: #333333;
+    --footer-text-color: #ffffff;
+    --theorem-accent-color: #7354b3;
+    --definition-accent-color: #287a55;
+}
+
 /* Reset or Normalize CSS (Optional) */
 /* This can help make default styles consistent across different browsers */
 /* Example: */
@@ -11,8 +28,8 @@ body {
     flex-direction: column;
     min-height: 100vh;
     font-family: monospace, sans-serif;
-    color: #fff;
-    background-color: #181818;
+    color: var(--text-color);
+    background-color: var(--background-color);
     margin: 10px 20px 30px 40px; /* top, right, bottom, left */
 }
 
@@ -89,31 +106,31 @@ body {
 
 /* Anchor Styles */
 .link-container a {
-    color: green;
+    color: var(--link-color);
     padding-left: 10px;
     padding-right: 10px;
     font-size: 20px;
 }
 
 .link-container a:hover {
-    color: #066706 !important;
+    color: var(--link-hover-color) !important;
 }
 
 .link-container a:visited {
-    color: green;
+    color: var(--link-color);
 }
 
 /* Navigation Styles */
 .navigation {
-    background-color: #fff;
+    background-color: var(--card-background-color);
 }
 
 /* Footer Styles */
 .footer {
     display: flex;
     justify-content: center;
-    background-color: #333;
-    color: #fff;
+    background-color: var(--footer-background-color);
+    color: var(--footer-text-color);
     font-size: 14px;
 }
 
@@ -170,7 +187,7 @@ body {
 
 
 .link-container a {
-    color: green;
+    color: var(--link-color);
     padding-left: 10px;
     padding-right: 10px;
     font-size: 3vw;
@@ -179,8 +196,8 @@ body {
 .footer {
     display: flex;
     justify-content: center;
-    background-color: #333;
-    color: #fff;
+    background-color: var(--footer-background-color);
+    color: var(--footer-text-color);
     font-size: 10px;
 }
 
@@ -188,20 +205,20 @@ body {
 /* Homepage only: preserve existing project and blog styles. */
 body.homepage { margin: 0; font-size: 16px; line-height: 1.65; }
 .home-content { box-sizing: border-box; width: 100%; max-width: 1000px; margin: 0 auto; padding: 24px 32px 64px; }
-.homepage a { color: #8ecaff; text-decoration: none; }
-.homepage a:hover, .homepage a:focus-visible { text-decoration: underline; color: #c4e5ff; }
-.home-nav { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px 24px; padding-bottom: 20px; border-bottom: 1px solid #444; }
-.home-nav a[aria-current="page"] { color: #fff; font-weight: bold; }
+.homepage a { color: var(--link-color); text-decoration: none; }
+.homepage a:hover, .homepage a:focus-visible { text-decoration: underline; color: var(--link-hover-color); }
+.home-nav { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
+.home-nav a[aria-current="page"] { color: var(--text-color); font-weight: bold; }
 .home-profile { display: flex; align-items: center; gap: 32px; margin: 48px 0 40px; }
 .home-profile img { width: 175px; height: auto; flex-shrink: 0; }
 .home-profile h1 { font-size: 32px; margin: 0 0 8px; }
 .home-profile p { margin: 0 0 8px; }
 .home-about h2, .home-writing h2 { font-size: 24px; margin: 0 0 16px; }
 .home-about p { font-size: 18px; line-height: 1.75; margin: 0 0 18px; }
-.home-writing { margin-top: 42px; padding-top: 28px; border-top: 1px solid #444; }
+.home-writing { margin-top: 42px; padding-top: 28px; border-top: 1px solid var(--border-color); }
 .recent-posts { list-style: none; padding: 0; margin: 0 0 22px; }
 .recent-posts li { margin-bottom: 18px; }
-.recent-posts span { display: block; color: #aaa; font-size: 14px; }
+.recent-posts span { display: block; color: var(--muted-text-color); font-size: 14px; }
 @media (max-width: 620px) {
     .home-content { padding: 20px 20px 40px; }
     .home-nav { justify-content: flex-start; gap: 8px 16px; font-size: 14px; }
@@ -210,4 +227,38 @@ body.homepage { margin: 0; font-size: 16px; line-height: 1.65; }
     .home-profile h1 { font-size: 26px; }
     .home-profile a { overflow-wrap: anywhere; }
     .home-about p { font-size: 16px; }
+}
+
+/* Default links, including individual project pages. */
+a { color: var(--link-color); }
+a:hover, a:focus-visible { color: var(--link-hover-color); }
+
+/* Websites I Like */
+
+.favorite-websites {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(128, 128, 128, 0.25);
+    font-size: 0.85rem;
+}
+
+.favorite-websites h2 {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+}
+
+.website-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+
+.website-links a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+
+.website-links a:hover {
+    opacity: 0.65;
 }

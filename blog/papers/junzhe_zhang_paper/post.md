@@ -7,6 +7,7 @@ paper_title: Causal Canonical Modeling for Confounding Robust Treatment Evaluati
 pdf: paper.pdf
 publish_date: 2025-09-19
 topics: Reinforcement learning, etc.
+draft: true
 ---
 
 ## Introduction

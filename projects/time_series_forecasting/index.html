@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Time Series Forecasting &amp; Uncertainty Analysis | Jaime Sued</title>
+    <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../projects.css"><script src="../../mathjax-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></head>
+<body>
+    <main class="project-page">
+<nav class="home-nav projects-nav" aria-label="Main navigation">
+    <a href="../../index.html">Main</a>
+    <a href="../../projects.html" aria-current="page">Projects</a>
+    <a href="../../resume.pdf">Resume/CV</a>
+    <a href="https://www.github.com/jssuedjr">GitHub</a>
+    <a href="../../blog.html">Blog</a>
+</nav><header class="project-header">
+    <h1>Financial Time Series Forecasting &amp; Uncertainty Analysis</h1>
+<p class="project-date">November 30, 2026</p></header>
+
+<section class="project-section project-summary"><h2>Project Summary</h2><p>Empirical study of statistical and neural forecasting models for financial time series, analyzing out-of-sample performance, predictive distributions, and uncertainty quantification.</p></section><section class="project-section project-description"><h2 id="overview">Overview</h2>
+<p>This project originated as a group project for AMS 586 (Time Series Analysis) at Stony Brook University in Fall 2026, in collaboration with Haifeng Wu, Qiansheng Han, and Anzhi Ren. My focus is on financial time series forecasting, particularly the prediction of the next trading day's closing price of Tesla (TSLA) stock.</p>
+<p>The central question is whether increasing the complexity of a forecasting model improves its out-of-sample predictive performance relative to a simple random walk benchmark. Rather than assuming that more sophisticated models necessarily produce better predictions, we investigate how their performance relates to the statistical properties of the observed time series and the assumptions underlying each model.</p>
+<p>An important component of this project is <strong>predictive uncertainty quantification</strong>. In addition to generating point forecasts, we construct empirical predictive distributions using historical out-of-sample forecast errors to characterize uncertainty in future observations.</p>
+<p>I intend to continue developing this project independently as a framework for studying classical statistical forecasting, deep learning, state-space models, and sequential Bayesian inference in financial time series.</p>
+<p><strong>Project status:</strong> Ongoing. The accompanying report is a working draft, and the results and discussion are still being documented.</p>
+<h2 id="forecasting-models">Forecasting Models</h2>
+<p>The original experiment compares four forecasting models:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Motivation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random Walk</td>
+<td>Establish a simple benchmark based on the most recent observed price.</td>
+</tr>
+<tr>
+<td>Random Walk with Drift</td>
+<td>Investigate whether accounting for an average price change improves forecasting.</td>
+</tr>
+<tr>
+<td>ARIMA</td>
+<td>Model linear temporal dependencies in a differenced time series.</td>
+</tr>
+<tr>
+<td>Multilayer Perceptron (MLP)</td>
+<td>Investigate whether nonlinear relationships can improve predictive accuracy.</td>
+</tr>
+</tbody>
+</table>
+<p>The models are evaluated on the same one-step-ahead closing-price prediction task. Each model may make different assumptions or use different transformations, but all forecasts are evaluated on the original price scale.</p>
+<h2 id="what-we-did">What We Did</h2>
+<h3 id="exploratory-data-analysis-and-statistical-characterization">Exploratory Data Analysis and Statistical Characterization</h3>
+<p>We examine historical daily TSLA closing prices obtained from Yahoo Finance, focusing on approximately five years of recent market history.</p>
+<p>The statistical analysis considers the original price series, first differences, and logarithmic returns. These representations help investigate stationarity, serial dependence, and time-varying volatility.</p>
+<p>The experimental framework includes autocorrelation and partial autocorrelation analysis, the Augmented Dickey–Fuller and KPSS stationarity tests, the Ljung–Box test, and tests for ARCH effects. These diagnostics help motivate model selection without establishing that any particular model is the true data-generating process.</p>
+<h3 id="rolling-origin-backtesting">Rolling-Origin Backtesting</h3>
+<p>To evaluate forecasting performance under realistic information constraints, we partition the data chronologically into training, validation, and test sets.</p>
+<p>The benchmark uses a fixed rolling estimation window of 252 trading observations, approximately one trading year. At each forecast origin, a model uses only the observations available at that time to generate a forecast for the next trading session.</p>
+<p>Model specifications are selected using training and validation data, while the held-out test period is reserved for final evaluation. This framework is designed to avoid look-ahead bias and provide a consistent comparison between forecasting methods.</p>
+<h3 id="predictive-uncertainty">Predictive Uncertainty</h3>
+<p>We use signed out-of-sample validation forecast errors to construct model-specific empirical predictive distributions and prediction intervals. This approach does not require imposing a Gaussian distribution on the forecast errors.</p>
+<h2 id="mathematical-approach">Mathematical Approach</h2>
+<h3 id="minimum-mean-squared-error-forecasting">Minimum Mean Squared Error Forecasting</h3>
+<p>Let <span class="arithmatex">\(P_t\)</span> denote the closing price at trading day <span class="arithmatex">\(t\)</span>, and let <span class="arithmatex">\(\mathcal{F}_t=\sigma(P_1,\ldots,P_t)\)</span> represent the information available at time <span class="arithmatex">\(t\)</span>.</p>
+<p>Under squared-error loss and assuming finite second moments, the optimal one-step-ahead point forecast is the conditional expectation:</p>
+<div class="arithmatex">\[
+\hat P^*_{t+1\mid t}
+=\argmin_{a\in\mathbb{R}}\mathbb{E}[(P_{t+1}-a)^2\mid\mathcal{F}_t]
+=\mathbb{E}[P_{t+1}\mid\mathcal{F}_t].
+\]</div>
+<p>Since the true conditional distribution is generally unknown, forecasting models attempt to approximate this conditional expectation using the available historical information.</p>
+<h3 id="conditional-mean-squared-error-decomposition">Conditional Mean Squared Error Decomposition</h3>
+<p>For an <span class="arithmatex">\(\mathcal{F}_t\)</span>-measurable model forecast <span class="arithmatex">\(\hat P^{(M)}_{t+1\mid t}\)</span>, the conditional mean squared error can be decomposed as</p>
+<div class="arithmatex">\[
+\begin{aligned}
+&amp;\mathbb{E}[(P_{t+1}-\hat P^{(M)}_{t+1\mid t})^2\mid\mathcal{F}_t]\\
+&amp;=\operatorname{Var}(P_{t+1}\mid\mathcal{F}_t)\\
+&amp;\quad+\left(\mathbb{E}[P_{t+1}\mid\mathcal{F}_t]-\hat P^{(M)}_{t+1\mid t}\right)^2.
+\end{aligned}
+\]</div>
+<p>The first term represents uncertainty that cannot be reduced by changing the point forecast while retaining the same information set. The second measures the discrepancy between the model forecast and the true conditional expectation.</p>
+<p>This distinction motivates the comparison of models with different levels of complexity: a more flexible model may better approximate the conditional expectation, but it cannot eliminate the intrinsic uncertainty associated with future observations.</p>
+<h3 id="the-random-walk-benchmark">The Random Walk Benchmark</h3>
+<p>Consider a random walk with zero conditional-mean increments:</p>
+<div class="arithmatex">\[
+P_{t+1}=P_t+\varepsilon_{t+1},
+\qquad
+\mathbb{E}[\varepsilon_{t+1}\mid\mathcal{F}_t]=0.
+\]</div>
+<p>Under this assumption, the MMSE forecast is simply</p>
+<div class="arithmatex">\[
+\hat P^*_{t+1\mid t}=P_t.
+\]</div>
+<p>If future increments are independent with common variance <span class="arithmatex">\(\sigma^2\)</span> and independent of the observed history, the <span class="arithmatex">\(k\)</span>-step-ahead predictive variance is</p>
+<div class="arithmatex">\[
+\operatorname{Var}(P_{t+k}\mid\mathcal{F}_t)=k\sigma^2.
+\]</div>
+<p>Thus, even though the point forecast remains unchanged across forecasting horizons, uncertainty increases with the horizon. If the zero conditional-mean assumption holds, no alternative one-step point forecast using the same information can achieve a lower expected squared error.</p>
+<h3 id="empirical-predictive-distributions">Empirical Predictive Distributions</h3>
+<p>For a forecasting model <span class="arithmatex">\(M\)</span>, define its realized one-step-ahead forecast error as</p>
+<div class="arithmatex">\[
+e^{(M)}_{t+1\mid t}=p_{t+1}-\hat p^{(M)}_{t+1\mid t}.
+\]</div>
+<p>Given <span class="arithmatex">\(n\)</span> historical validation forecast errors, we estimate their cumulative distribution function by</p>
+<div class="arithmatex">\[
+\hat F_E^{(M)}(x)=\frac{1}{n}\sum_{i=1}^{n}\mathbf{1}\{e_i^{(M)}\leq x\}.
+\]</div>
+<p>An approximation to the predictive CDF of the future closing price is obtained by translating this empirical distribution by the current point forecast:</p>
+<div class="arithmatex">\[
+\hat F_{P_{t+1}\mid\mathcal{F}_t}^{(M)}(p)
+=\hat F_E^{(M)}(p-\hat P^{(M)}_{t+1\mid t}).
+\]</div>
+<p>A nominal <span class="arithmatex">\(100(1-\alpha)\%\)</span> prediction interval can then be constructed using empirical error quantiles:</p>
+<div class="arithmatex">\[
+\left[
+\hat P^{(M)}_{t+1\mid t}+\hat q_{\alpha/2},
+\hat P^{(M)}_{t+1\mid t}+\hat q_{1-\alpha/2}
+\right].
+\]</div>
+<p>The empirical CDF is discrete; kernel density estimation can additionally provide a smooth visualization of the predictive distribution. The method relies on historical forecast errors being sufficiently representative of future uncertainty.</p>
+<h2 id="evaluation-and-results">Evaluation and Results</h2>
+<p>The evaluation framework compares point forecasts using out-of-sample error metrics, including MSE, RMSE, MAE, and mean forecast error. Predictive uncertainty is assessed using empirical prediction-interval coverage and average interval width.</p>
+<p>The original experiment also considers a prospective forecast for the December 1, 2026 closing price of TSLA.</p>
+<p>The comparative results, statistical diagnostics, and interpretation are currently being consolidated in the accompanying report. This section will be updated as the analysis is finalized.</p>
+<h2 id="limitations-and-discussion">Limitations and Discussion</h2>
+<ul>
+<li><strong>Nonstationarity and regime changes:</strong> Historical market behavior may not adequately represent future market conditions.</li>
+<li><strong>Limited information:</strong> The initial experiment focuses on historical closing prices rather than incorporating a broader set of financial and economic variables.</li>
+<li><strong>Model complexity and overfitting:</strong> More expressive models may introduce estimation uncertainty without improving generalization.</li>
+<li><strong>Predictive calibration:</strong> Pooling historical errors does not account directly for changes in conditional volatility. Using validation data for both model selection and calibration may also produce optimistic estimates.</li>
+<li><strong>Window selection:</strong> The fixed rolling window is a modeling choice rather than a universally optimal estimation strategy.</li>
+</ul>
+<h2 id="future-research-and-extensions">Future Research and Extensions</h2>
+<h3 id="neural-networks-and-deep-learning">Neural Networks and Deep Learning</h3>
+<p>I plan to extend the initial MLP comparison to more expressive temporal architectures, including recurrent neural networks, LSTMs, GRUs, temporal convolutional networks, and potentially attention-based and neural state-space models.</p>
+<p>The objective is to investigate whether learned representations of historical observations can improve conditional-mean estimation, capture nonlinear temporal dependencies, or produce better-calibrated predictive distributions. I intend to implement and experiment with these models using PyTorch, while retaining the classical forecasting models as benchmarks.</p>
+<h3 id="state-space-models-and-kalman-filtering">State-Space Models and Kalman Filtering</h3>
+<p>Another direction is to represent financial time series using latent stochastic states. For example, a linear Gaussian state-space model can be written as</p>
+<div class="arithmatex">\[
+\begin{aligned}
+x_t &amp;= A_t x_{t-1}+w_t,\\
+P_t &amp;= H_t x_t+v_t,
+\end{aligned}
+\]</div>
+<p>where <span class="arithmatex">\(x_t\)</span> is an unobserved state and <span class="arithmatex">\(w_t\)</span> and <span class="arithmatex">\(v_t\)</span> represent process and observation noise, respectively.</p>
+<p>Under the linear Gaussian assumptions, the Kalman filter recursively estimates the latent state and its uncertainty as new observations become available. I am interested in investigating whether latent representations of price levels, trends, or other market dynamics provide useful forecasting information beyond the directly observed series.</p>
+<p>Potential extensions include adaptive state-space models, extended and cubature Kalman filters, and particle filtering for nonlinear or non-Gaussian dynamics. Filtering and forecasting would be evaluated using only information available at each forecast origin; retrospective smoothing would be treated separately to avoid look-ahead bias.</p>
+<h3 id="hybrid-statistical-and-neural-models">Hybrid Statistical and Neural Models</h3>
+<p>I would also like to investigate combinations of classical stochastic models and neural networks, such as learning state-transition functions, observation models, or time-varying noise parameters from data. These approaches could combine the recursive uncertainty propagation of Bayesian filters with the representational flexibility of deep learning.</p>
+<h3 id="volatility-modeling-and-uncertainty-quantification">Volatility Modeling and Uncertainty Quantification</h3>
+<p>Additional directions include ARIMA-GARCH models, multivariate forecasting with exogenous variables, adaptive predictive calibration, and bootstrap methods for quantifying uncertainty in model parameters and comparative forecasting performance. I also plan to investigate alternative rolling and expanding estimation windows and longer forecasting horizons.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>This project provides a foundation for investigating the relationship between statistical assumptions, model complexity, and predictive performance in financial time series.</p>
+<p>My longer-term objective is to develop a unified experimental framework for comparing classical statistical models, neural forecasting methods, and sequential Bayesian inference, with an emphasis on both predictive accuracy and uncertainty quantification under changing market conditions.</p></section>
+<section class="project-section">
+            <h2>Methods &amp; Tools</h2>
+            <div class="tool-list"><span class="tool-tag">Python</span><span class="tool-tag">NumPy</span><span class="tool-tag">Matplotlib</span><span class="tool-tag">Statistical Modeling</span><span class="tool-tag">Neural Networks</span></div></section><section class="project-paper">
+        <h2>An Empirical Comparison of Statistical Forecasting Methods Through Store and Stock Price Prediction (Work in Progress)</h2>
+        <div class="pdf-embed">
+            <iframe src="papers/paper.pdf" title="An Empirical Comparison of Statistical Forecasting Methods Through Store and Stock Price Prediction (Work in Progress)" loading="lazy"></iframe>
+        </div>
+        <p class="paper-actions">
+            <a class="project-button" href="papers/paper.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+            <a class="project-button" href="papers/paper.pdf" download>Download PDF</a>
+        </p>
+    </section>
+<nav class="project-navigation"><a href="../../projects.html">← Back to Projects</a></nav>
+    </main>
+</body>
+</html>
