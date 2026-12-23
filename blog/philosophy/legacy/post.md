@@ -38,5 +38,9 @@ I want him to know that his death was not for nothing.
 
 ![Grandfather](images/grandpa4.png){: style="display: block; margin: 24px auto; width: 70%;"}
 
+<p style="text-align: center; font-style: italic; font-size: 0.8em; margin-top: 60px;">
+    "One day, your age won't appear on the calendar anymore. What're you gonna do before then?" 
+</p>
+
 
 
